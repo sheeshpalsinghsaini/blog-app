@@ -18,3 +18,21 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
+
+
+
+# JWT related configuration
+
+security:
+  jwt:
+    secret: slkdfjalf32498572349874#4@5534ldALKSDlaksdfklm*&^876kasdf
+    access-token-expire-time: 900000 #  15 minutes in milliseconds
+    refresh-token-expire-time: 604800000 # 7 days in milliseconds
+    issuer: blog-app
+
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: DEBUG
+    com.intelligence.learning: DEBUG

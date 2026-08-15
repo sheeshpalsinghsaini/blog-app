@@ -6,6 +6,7 @@ import com.intelligence.learning.services.ArticleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -51,6 +52,7 @@ public class ArticleController {
     }
 
     // delete article
+    @PreAuthorize("hasRole('ADMIN')") // Only allow users with the ADMIN role to delete articles
     @DeleteMapping("/{articleId}")
     public ResponseEntity<String> deleteArticle(@PathVariable("articleId") Long articleId) {
         return new ResponseEntity<>(articleService.deleteArticle(articleId), HttpStatus.OK);
